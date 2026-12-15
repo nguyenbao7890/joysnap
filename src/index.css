@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  font-family: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background-color: #fffdf4;
+  color: #1e293b;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #fffdf4;
+  color: #1e293b;
+  font-family: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.toybox-canvas {
+  background-color: #fffdf4;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(186, 230, 253, 0.45) 0, rgba(186, 230, 253, 0) 22%),
+    radial-gradient(circle at 88% 14%, rgba(254, 215, 170, 0.4) 0, rgba(254, 215, 170, 0) 20%),
+    radial-gradient(circle at 82% 84%, rgba(187, 247, 208, 0.4) 0, rgba(187, 247, 208, 0) 24%),
+    radial-gradient(circle at 14% 80%, rgba(254, 240, 138, 0.45) 0, rgba(254, 240, 138, 0) 22%),
+    radial-gradient(#fde68a 1.5px, transparent 1.5px),
+    radial-gradient(#bae6fd 1.5px, transparent 1.5px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 44px 44px, 64px 64px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 22px 26px;
+}
+
+.toybox-card-shadow {
+  box-shadow: 0 8px 0 rgba(226, 214, 190, 0.55), 0 18px 34px -14px rgba(30, 41, 59, 0.12);
+}
+
+.toybox-card-sky-shadow {
+  box-shadow: 0 8px 0 rgba(125, 211, 252, 0.55), 0 18px 34px -14px rgba(14, 116, 144, 0.14);
+}
+
+.radar-board {
+  background-color: #164e4a;
+  background-image:
+    repeating-radial-gradient(
+      circle at 92% 26%,
+      transparent 0 25px,
+      rgb(153 246 228 / 15%) 26px 27px,
+      transparent 28px 38px
+    ),
+    linear-gradient(135deg, #134e4a 0%, #115e59 55%, #0f3f3c 100%);
+}
+
+.radar-progress {
+  overflow: hidden;
+  appearance: none;
+  background: #115e59;
+  border-radius: 10px;
+}
+.radar-progress::-webkit-progress-bar {
+  background: #0d3b38;
+  border-radius: 10px;
+}
+.radar-progress::-webkit-progress-value {
+  background: #fde047;
+  border-radius: 10px;
+}
+.radar-progress::-moz-progress-bar {
+  background: #fde047;
+  border-radius: 10px;
+}
+
+.joy-confetti {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: joy-confetti 750ms ease-out forwards;
+}
+
+@keyframes joy-confetti {
+  0% {
+    opacity: 1;
+    transform: scale(0.4);
+  }
+  68% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rotation)) scale(0.8);
+  }
+}
+
+@keyframes joy-scan {
+  from {
+    transform: translateY(0%);
+  }
+  to {
+    transform: translateY(94%);
+  }
+}
+
+@keyframes joy-flash {
+  from {
+    opacity: 0.76;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes joy-photo-reveal {
+  from {
+    transform: perspective(600px) rotateY(-12deg) scale(0.96);
+  }
+  to {
+    transform: perspective(600px) rotateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .radar-slot {
+    animation: radar-enter 220ms ease-out both;
+  }
+  .radar-reveal {
+    animation: radar-reveal 300ms ease-out both;
+  }
+  .radar-box-ready {
+    animation: radar-box 560ms ease-in-out;
+  }
+}
+
+@keyframes radar-enter {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+}
+
+@keyframes radar-reveal {
+  from {
+    opacity: 0.7;
+    transform: perspective(500px) rotateY(-32deg) scale(0.97);
+  }
+}
+
+@keyframes radar-box {
+  30% {
+    transform: rotate(-3deg);
+  }
+  70% {
+    transform: rotate(3deg);
+  }
+}
